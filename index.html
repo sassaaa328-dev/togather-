@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caesar | لوحة التحكم</title>
+  <style>
+    :root{--bg:#0b1020;--panel:#121a2d;--panel2:#18233b;--line:#263451;--text:#edf2ff;--muted:#91a0bd;--accent:#7c6cff;--green:#27c98a;--red:#ff647c}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#18234a 0,#0b1020 48%);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+    .shell{display:flex;min-height:100vh}.sidebar{width:245px;background:#0d1426;border-left:1px solid var(--line);padding:26px 18px;display:flex;flex-direction:column}
+    .brand{font-size:22px;font-weight:800;letter-spacing:.5px;margin-bottom:38px}.brand span{color:#9b8fff}.nav{display:grid;gap:9px}.nav div{padding:13px 14px;border-radius:12px;color:var(--muted);background:transparent}.nav .active{background:#25234c;color:white;border:1px solid #49418a}
+    .side-note{margin-top:auto;color:var(--muted);font-size:12px;line-height:1.8}.main{flex:1;padding:30px;max-width:1500px;margin:auto;width:100%}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.eyebrow{color:#a99fff;font-size:12px;margin-bottom:8px}.top h1{margin:0;font-size:27px}.sub{color:var(--muted);font-size:13px;margin-top:8px}
+    .pill{border:1px solid var(--line);background:#121a2d;padding:10px 14px;border-radius:30px;color:#c8d3ea;font-size:12px}
+    .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:22px}.card{background:linear-gradient(145deg,#151f35,#11192b);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 12px 30px #0002}
+    .stat-label{color:var(--muted);font-size:13px}.stat-value{font-size:30px;font-weight:800;margin-top:12px}.stat-icon{float:left;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:#28244e;color:#b3aaff}
+    .content{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(270px,1fr);gap:18px}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.section-head h2{font-size:17px;margin:0}.muted{color:var(--muted);font-size:12px}
+    .form{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;margin-bottom:18px}input{width:100%;background:#0c1425;border:1px solid var(--line);border-radius:11px;padding:13px;color:white;outline:none}input:focus{border-color:#8274ff}
+    button{border:0;border-radius:11px;padding:12px 15px;background:var(--accent);color:white;font-weight:700;cursor:pointer;font-family:inherit}button:hover{filter:brightness(1.1)}button:disabled{opacity:.5;cursor:not-allowed}.danger{background:#542536;color:#ffb4c0}.secondary{background:#26334e;color:#dce5f8}.small{padding:8px 11px;font-size:12px}
+    .table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:450px}th{text-align:right;color:var(--muted);font-size:12px;font-weight:500;padding:12px;border-bottom:1px solid var(--line)}td{padding:14px 12px;border-bottom:1px solid #202c45;font-size:13px}.user{font-weight:700}.target{color:var(--muted)}
+    .status{display:inline-flex;align-items:center;gap:7px;font-size:12px}.dot{width:7px;height:7px;border-radius:50%;background:var(--red)}.dot.on{background:var(--green);box-shadow:0 0 10px #27c98a88}
+    .actions{display:flex;gap:7px}.events{display:grid;gap:12px}.event{padding:12px;background:#0e1729;border:1px solid #202c45;border-radius:11px;font-size:12px;line-height:1.7}.event time{color:#9c8fff;margin-left:8px}
+    .empty{text-align:center;color:var(--muted);padding:35px 10px;font-size:13px}.notice{margin-top:18px;border:1px solid #5a4d28;background:#2b2517;color:#e9d9a6;padding:13px 15px;border-radius:12px;font-size:12px;line-height:1.8}
+    .toast{position:fixed;bottom:20px;left:20px;background:#202c45;border:1px solid #46577a;padding:12px 18px;border-radius:12px;display:none;z-index:5}
+    @media(max-width:900px){.sidebar{width:190px}.content{grid-template-columns:1fr}}@media(max-width:650px){.shell{display:block}.sidebar{width:100%;padding:15px 18px;border-left:0;border-bottom:1px solid var(--line)}.brand{margin:0 0 12px}.nav{grid-template-columns:repeat(3,1fr)}.nav div{text-align:center;padding:10px 5px;font-size:12px}.side-note{display:none}.main{padding:20px 14px}.top{align-items:flex-start;flex-direction:column}.stats{gap:9px}.card{padding:14px}.stat-value{font-size:24px}.stat-label{font-size:11px}.form{grid-template-columns:1fr}.actions{flex-wrap:wrap}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">CAESAR <span>WEB</span></div>
+    <div class="nav"><div class="active">◈　لوحة التحكم</div><div>▣　الحسابات</div><div>⚙　الإعدادات</div></div>
+    <div class="side-note">نسخة ويب تجريبية<br>إدارة محلية للحسابات وحالة المهام.</div>
+  </aside>
+  <main class="main">
+    <header class="top">
+      <div><div class="eyebrow">مساحة العمل / نظرة عامة</div><h1>أهلاً بيك 👋</h1><div class="sub">تابع حساباتك وحالة التشغيل من مكان واحد.</div></div>
+      <div class="pill">●　النظام المحلي يعمل</div>
+    </header>
+    <section class="stats">
+      <div class="card"><div class="stat-icon">♙</div><div class="stat-label">إجمالي الحسابات</div><div class="stat-value" id="total">0</div></div>
+      <div class="card"><div class="stat-icon">↗</div><div class="stat-label">حسابات نشطة</div><div class="stat-value" id="running">0</div></div>
+      <div class="card"><div class="stat-icon">Ⅱ</div><div class="stat-label">حسابات متوقفة</div><div class="stat-value" id="stopped">0</div></div>
+    </section>
+    <section class="content">
+      <div class="card">
+        <div class="section-head"><h2>إدارة الحسابات</h2><span class="muted">إضافة ومتابعة الحسابات</span></div>
+        <form class="form" id="addForm">
+          <input id="username" placeholder="اسم الحساب" autocomplete="off" required>
+          <input id="target" placeholder="الحساب المستهدف (اختياري)" autocomplete="off">
+          <button type="submit">＋ إضافة حساب</button>
+        </form>
+        <div class="table-wrap"><table><thead><tr><th>الحساب</th><th>الهدف</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="accountRows"></tbody></table></div>
+        <div class="empty" id="empty">لا توجد حسابات حتى الآن. أضف أول حساب للبدء.</div>
+        <div style="display:flex;justify-content:flex-start;margin-top:15px"><button class="danger small" id="stopAll">إيقاف الكل</button></div>
+      </div>
+      <div class="card">
+        <div class="section-head"><h2>سجل النشاط</h2><span class="muted">آخر التحديثات</span></div>
+        <div class="events" id="events"><div class="empty">لا توجد أنشطة بعد.</div></div>
+        <div class="notice">هذه نسخة آمنة تجريبية: حالة التشغيل محلية فقط، ولا تتصل بمنصات خارجية أو تنفّذ تفاعلات مصطنعة أو تخزّن كلمات مرور.</div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const $ = id => document.getElementById(id);
+function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
+async function api(url, options={}){const r=await fetch(url,{headers:{'Content-Type':'application/json'},...options});const d=await r.json();if(!r.ok)throw new Error(d.error||'حدث خطأ');return d}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function refresh(){
+  try{
+    const d=await api('/api/state');
+    $('total').textContent=d.stats.total;$('running').textContent=d.stats.running;$('stopped').textContent=d.stats.stopped;
+    $('empty').style.display=d.accounts.length?'none':'block';
+    $('accountRows').innerHTML=d.accounts.map(a=>`<tr>
+      <td class="user">@${esc(a.username)}</td><td class="target">@${esc(a.target)}</td>
+      <td><span class="status"><i class="dot ${a.running?'on':''}"></i>${a.running?'نشط':'متوقف'}</span></td>
+      <td><div class="actions"><button class="small ${a.running?'secondary':''}" onclick="toggle('${a.id}')">${a.running?'إيقاف':'تشغيل'}</button><button class="small danger" onclick="removeAccount('${a.id}')">حذف</button></div></td>
+    </tr>`).join('');
+    $('events').innerHTML=d.events.length?d.events.map(e=>`<div class="event"><time>${esc(e.time)}</time>${esc(e.message)}</div>`).join(''):'<div class="empty">لا توجد أنشطة بعد.</div>';
+  }catch(e){toast(e.message)}
+}
+$('addForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  try{await api('/api/accounts',{method:'POST',body:JSON.stringify({username:$('username').value,target:$('target').value})});$('username').value='';$('target').value='';toast('تمت إضافة الحساب');refresh()}
+  catch(err){toast(err.message)}
+});
+async function toggle(id){try{await api(`/api/accounts/${id}/toggle`,{method:'POST'});refresh()}catch(e){toast(e.message)}}
+async function removeAccount(id){if(!confirm('هل تريد حذف هذا الحساب؟'))return;try{await api(`/api/accounts/${id}`,{method:'DELETE'});toast('تم الحذف');refresh()}catch(e){toast(e.message)}}
+$('stopAll').addEventListener('click',async()=>{try{await api('/api/stop-all',{method:'POST'});toast('تم إيقاف جميع الحسابات');refresh()}catch(e){toast(e.message)}});
+refresh();setInterval(refresh,5000);
+</script>
+</body>
+</html>
